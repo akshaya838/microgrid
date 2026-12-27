@@ -1,12 +1,12 @@
-# ⚡ Industrial Microgrid Energy Optimization System
+# Eco Grid: Industrial Microgrid Energy Optimization System
 
-A production-ready Python + Streamlit dashboard for minimizing electricity costs
+A Python + Streamlit dashboard for minimizing electricity costs
 in an industrial facility with Solar, Battery, and Grid sources — featuring
-6 formal optimization algorithms and advanced industrial features.
+5 formal optimization algorithms and advanced industrial features.
 
 ---
 
-## 🚀 How to Run
+##  How to Run
 
 ### Step 1 — Install Python (3.9 or later)
 Download from https://python.org/downloads
@@ -34,7 +34,7 @@ Your browser will open automatically at **http://localhost:8501**
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 microgrid_optimizer/
@@ -47,7 +47,7 @@ microgrid_optimizer/
 
 ---
 
-## 🏭 Factory Blocks (8 Industrial Units)
+## Factory Blocks (8 Industrial Units)
 
 | ID   | Block Name             | Priority  | Base Load | Can Shed | Can Defer |
 |------|------------------------|-----------|-----------|----------|-----------|
@@ -62,7 +62,7 @@ microgrid_optimizer/
 
 ---
 
-## ⚙️ Algorithms Implemented
+## Algorithms Implemented
 
 ### 1. Greedy (Fractional Knapsack)
 - Sort energy sources by cost/kWh: Solar(₹0) → Battery → Grid
@@ -70,9 +70,9 @@ microgrid_optimizer/
 - O(H × S log S) complexity
 
 ### 2. Dynamic Programming + Hashing
-- State: `dp[hour][battery_level]`
+- State: dp[stage][battery_level], where a stage is one factory block in one hour
 - Transition: try 5 discharge fractions, recurse with updated SOC
-- Memoization cache prevents re-computation: 240 states vs 5^24 without
+- 2,123 states with the default settings
 - Demonstrates optimal substructure (Bellman's principle)
 
 ### 3. Divide & Conquer
@@ -90,13 +90,8 @@ microgrid_optimizer/
 - Lower bound = greedy relaxation of remaining hours
 - Dramatically fewer nodes explored vs backtracking
 
-### 6. Hashing (Memoization)
-- Python dict keyed by (hour, battery_level)
-- Used inside DP algorithm — shows cache hit rates in UI
 
----
-
-## 🆕 New Features
+## New Features
 
 | Feature                | Description                                                        |
 |------------------------|--------------------------------------------------------------------|
@@ -113,7 +108,7 @@ microgrid_optimizer/
 
 ---
 
-## 📊 CSV Upload Format
+##  CSV Upload Format
 
 ```csv
 hour,load,solar,price
@@ -125,13 +120,12 @@ hour,load,solar,price
 
 ---
 
-## 📐 Data Structures Used
+##  Data Structures Used
 
 | Structure         | Used In                                      |
 |-------------------|----------------------------------------------|
 | Arrays            | Load, solar, price 24h profiles              |
 | 2D DP Table       | dp[hour][battery_level] states               |
-| Hash Map (dict)   | DP memoization cache                         |
 | Min-Heap (heapq)  | Branch & Bound node priority queue           |
 | Recursion Tree    | Divide & Conquer implicit call stack         |
 | Sliding Window    | Peak demand & anomaly detection              |
@@ -140,7 +134,7 @@ hour,load,solar,price
 
 ---
 
-## 🎓 Academic References
+##  Academic References
 
 - Cormen et al., *Introduction to Algorithms*, 4th Ed. — DP, B&B, BT
 - Bellman, *Dynamic Programming* (1957) — Optimal Substructure
