@@ -180,7 +180,7 @@ def compute_carbon(hourly):
 # NEW FEATURE 1: ANOMALY DETECTION
 # ─────────────────────────────────────────────
 
-def detect_anomalies(load, window=4, z_threshold=2.0):
+def detect_anomalies(load, window=10, z_threshold=2.0):
     """Z-score sliding-window anomaly detection on load profile."""
     anomalies, z_scores = [], []
     for h in range(len(load)):
